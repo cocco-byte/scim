@@ -1,0 +1,151 @@
+sku_id,product_name,category,unit_cost_usd,unit_price_usd,primary_supplier_id,base_daily_demand,holding_cost_rate_annual
+SKU-00001,Classic Earbuds,Electronics & Accessories,23.55,52.59,SUP-004,12.3,0.22
+SKU-00002,Deluxe Hoodie,Apparel & Footwear,7.57,19.2,SUP-007,16.5,0.22
+SKU-00003,Prime Cap,Apparel & Footwear,21.79,31.68,SUP-004,4.9,0.22
+SKU-00004,Classic Massager,Health & Personal Care,24.67,59.35,SUP-002,20.2,0.22
+SKU-00005,Flex Binder,Office & Stationery,193.59,412.0,SUP-008,39.1,0.22
+SKU-00006,Lite Jacket,Apparel & Footwear,108.76,158.63,SUP-009,3.8,0.22
+SKU-00007,Eco Planter,Outdoor & Garden,9.32,19.24,SUP-002,4.1,0.22
+SKU-00008,Pro Patio Chair,Outdoor & Garden,15.51,34.0,SUP-004,30.0,0.22
+SKU-00009,Prime Patio Chair,Outdoor & Garden,5.38,7.08,SUP-003,7.6,0.22
+SKU-00010,Lite Electric Toothbrush,Health & Personal Care,11.8,22.31,SUP-008,31.9,0.22
+SKU-00011,Max Blender,Home & Kitchen,26.68,63.31,SUP-009,6.1,0.22
+SKU-00012,Classic Mug Set,Home & Kitchen,59.46,100.13,SUP-009,33.4,0.22
+SKU-00013,Pro Patio Chair,Outdoor & Garden,10.42,19.76,SUP-012,10.2,0.22
+SKU-00014,Pro USB Hub,Electronics & Accessories,11.15,20.91,SUP-010,11.4,0.22
+SKU-00015,Lite Webcam,Electronics & Accessories,2.91,4.93,SUP-004,36.9,0.22
+SKU-00016,Deluxe Webcam,Electronics & Accessories,17.35,43.27,SUP-002,6.5,0.22
+SKU-00017,Eco Massager,Health & Personal Care,7.72,17.88,SUP-008,3.9,0.22
+SKU-00018,Prime Massager,Health & Personal Care,12.47,18.0,SUP-011,6.0,0.22
+SKU-00019,Flex Thermometer,Health & Personal Care,9.12,23.68,SUP-012,13.6,0.22
+SKU-00020,Deluxe Sprinkler,Outdoor & Garden,18.45,45.07,SUP-003,2.2,0.22
+SKU-00021,Lite Thermometer,Health & Personal Care,4.13,6.89,SUP-003,16.0,0.22
+SKU-00022,Eco Speaker,Electronics & Accessories,5.36,12.8,SUP-001,5.6,0.22
+SKU-00023,Lite Binder,Office & Stationery,136.5,196.33,SUP-002,25.4,0.22
+SKU-00024,Compact Hoodie,Apparel & Footwear,6.3,16.37,SUP-007,1.0,0.22
+SKU-00025,Max Pen Pack,Office & Stationery,7.48,16.2,SUP-007,4.4,0.22
+SKU-00026,Classic Charger,Electronics & Accessories,104.92,225.07,SUP-005,2.0,0.22
+SKU-00027,Compact Planter,Outdoor & Garden,274.39,388.97,SUP-004,4.3,0.22
+SKU-00028,Classic Thermometer,Health & Personal Care,7.0,17.26,SUP-010,11.3,0.22
+SKU-00029,Ultra Planter,Outdoor & Garden,14.42,19.29,SUP-006,7.7,0.22
+SKU-00030,Flex Grill Tool Set,Outdoor & Garden,27.31,44.05,SUP-010,7.2,0.22
+SKU-00031,Max Charger,Electronics & Accessories,95.19,141.45,SUP-012,7.8,0.22
+SKU-00032,Flex Tent,Outdoor & Garden,8.26,19.08,SUP-004,10.8,0.22
+SKU-00033,Ultra Blender,Home & Kitchen,16.11,25.09,SUP-003,3.6,0.22
+SKU-00034,Lite Blender,Home & Kitchen,40.43,100.42,SUP-012,17.1,0.22
+SKU-00035,Pro Electric Toothbrush,Health & Personal Care,29.7,63.95,SUP-008,16.4,0.22
+SKU-00036,Deluxe Running Shoe,Apparel & Footwear,14.32,19.29,SUP-004,12.8,0.22
+SKU-00037,Flex Backpack,Apparel & Footwear,17.81,23.28,SUP-008,14.9,0.22
+SKU-00038,Lite Planter,Outdoor & Garden,5.83,7.97,SUP-007,11.8,0.22
+SKU-00039,Ultra Desk Organizer,Office & Stationery,16.21,33.84,SUP-011,56.3,0.22
+SKU-00040,Pro Charger,Electronics & Accessories,15.8,37.0,SUP-004,8.3,0.22
+SKU-00041,Prime Garden Hose,Outdoor & Garden,24.75,39.85,SUP-012,6.8,0.22
+SKU-00042,Eco Power Bank,Electronics & Accessories,12.18,29.28,SUP-012,4.6,0.22
+SKU-00043,Ultra Garden Hose,Outdoor & Garden,30.7,42.19,SUP-003,3.6,0.22
+SKU-00044,Prime Binder,Office & Stationery,49.97,116.99,SUP-002,2.9,0.22
+SKU-00045,Compact Patio Chair,Outdoor & Garden,23.1,57.89,SUP-007,4.1,0.22
+SKU-00046,Flex Desk Organizer,Office & Stationery,27.57,63.51,SUP-001,8.5,0.22
+SKU-00047,Compact Grill Tool Set,Outdoor & Garden,21.07,46.51,SUP-004,12.2,0.22
+SKU-00048,Lite Massager,Health & Personal Care,20.09,48.0,SUP-006,9.5,0.22
+SKU-00049,Max Garden Hose,Outdoor & Garden,10.49,14.18,SUP-012,4.5,0.22
+SKU-00050,Lite Blender,Home & Kitchen,26.7,41.71,SUP-012,20.3,0.22
+SKU-00051,Compact Thermometer,Health & Personal Care,18.4,26.91,SUP-002,17.6,0.22
+SKU-00052,Max Notebook Set,Office & Stationery,132.14,258.45,SUP-011,7.8,0.22
+SKU-00053,Max Knife Set,Home & Kitchen,82.77,187.78,SUP-002,5.0,0.22
+SKU-00054,Lite Massager,Health & Personal Care,28.42,60.22,SUP-009,14.8,0.22
+SKU-00055,Pro Cookware Set,Home & Kitchen,10.11,24.33,SUP-011,10.7,0.22
+SKU-00056,Compact Massager,Health & Personal Care,7.38,11.08,SUP-011,2.5,0.22
+SKU-00057,Deluxe Skincare Kit,Health & Personal Care,58.68,132.32,SUP-003,8.5,0.22
+SKU-00058,Compact Tent,Outdoor & Garden,25.44,39.46,SUP-011,11.4,0.22
+SKU-00059,Deluxe Electric Toothbrush,Health & Personal Care,30.94,51.11,SUP-002,4.0,0.22
+SKU-00060,Lite Cookware Set,Home & Kitchen,4.18,9.29,SUP-007,10.7,0.22
+SKU-00061,Deluxe Earbuds,Electronics & Accessories,46.28,119.14,SUP-006,2.4,0.22
+SKU-00062,Flex Power Bank,Electronics & Accessories,30.23,63.33,SUP-004,30.0,0.22
+SKU-00063,Prime Sprinkler,Outdoor & Garden,7.39,10.13,SUP-001,27.7,0.22
+SKU-00064,Classic Desk Organizer,Office & Stationery,13.14,27.61,SUP-010,7.2,0.22
+SKU-00065,Ultra Earbuds,Electronics & Accessories,25.47,34.51,SUP-005,12.5,0.22
+SKU-00066,Lite Tent,Outdoor & Garden,21.06,51.58,SUP-008,1.0,0.22
+SKU-00067,Compact Vitamin Pack,Health & Personal Care,15.44,34.31,SUP-005,3.2,0.22
+SKU-00068,Compact Storage Bin,Home & Kitchen,18.3,27.91,SUP-005,6.9,0.22
+SKU-00069,Prime Skincare Kit,Health & Personal Care,16.01,22.72,SUP-011,3.4,0.22
+SKU-00070,Max Blender,Home & Kitchen,23.04,35.45,SUP-002,17.2,0.22
+SKU-00071,Eco Vitamin Pack,Health & Personal Care,75.52,194.39,SUP-009,54.5,0.22
+SKU-00072,Classic Running Shoe,Apparel & Footwear,2.0,3.79,SUP-009,3.1,0.22
+SKU-00073,Pro Cap,Apparel & Footwear,16.23,37.64,SUP-005,4.2,0.22
+SKU-00074,Pro Blender,Home & Kitchen,23.54,50.08,SUP-004,11.2,0.22
+SKU-00075,Flex Patio Chair,Outdoor & Garden,26.22,53.6,SUP-001,38.5,0.22
+SKU-00076,Prime Notebook Set,Office & Stationery,14.37,21.39,SUP-012,3.0,0.22
+SKU-00077,Max Charger,Electronics & Accessories,4.13,10.45,SUP-012,11.3,0.22
+SKU-00078,Ultra Skincare Kit,Health & Personal Care,26.98,45.64,SUP-003,46.5,0.22
+SKU-00079,Compact Patio Chair,Outdoor & Garden,95.07,195.03,SUP-001,2.0,0.22
+SKU-00080,Pro Massager,Health & Personal Care,5.05,11.16,SUP-002,2.8,0.22
+SKU-00081,Lite Jacket,Apparel & Footwear,43.7,93.69,SUP-001,6.2,0.22
+SKU-00082,Eco Tent,Outdoor & Garden,14.94,37.69,SUP-010,5.6,0.22
+SKU-00083,Compact Blender,Home & Kitchen,19.01,28.38,SUP-011,18.8,0.22
+SKU-00084,Lite Cap,Apparel & Footwear,7.79,15.28,SUP-002,11.2,0.22
+SKU-00085,Deluxe USB Hub,Electronics & Accessories,14.86,27.12,SUP-009,1.8,0.22
+SKU-00086,Compact Running Shoe,Apparel & Footwear,64.72,124.03,SUP-003,14.4,0.22
+SKU-00087,Prime Webcam,Electronics & Accessories,33.93,49.37,SUP-005,5.4,0.22
+SKU-00088,Flex Cap,Apparel & Footwear,95.5,140.8,SUP-008,28.4,0.22
+SKU-00089,Lite Hoodie,Apparel & Footwear,57.96,96.3,SUP-009,5.1,0.22
+SKU-00090,Lite Speaker,Electronics & Accessories,29.82,50.58,SUP-011,5.1,0.22
+SKU-00091,Deluxe Massager,Health & Personal Care,96.5,179.13,SUP-001,14.7,0.22
+SKU-00092,Flex Planter,Outdoor & Garden,29.82,62.45,SUP-003,17.9,0.22
+SKU-00093,Flex Thermometer,Health & Personal Care,42.32,89.93,SUP-004,13.5,0.22
+SKU-00094,Pro Power Bank,Electronics & Accessories,15.38,28.23,SUP-004,2.0,0.22
+SKU-00095,Ultra Air Fryer,Home & Kitchen,21.33,39.06,SUP-012,14.6,0.22
+SKU-00096,Max Patio Chair,Outdoor & Garden,10.72,16.97,SUP-010,3.6,0.22
+SKU-00097,Deluxe Air Fryer,Home & Kitchen,48.94,101.05,SUP-004,11.2,0.22
+SKU-00098,Max Knife Set,Home & Kitchen,6.96,11.92,SUP-012,2.5,0.22
+SKU-00099,Lite Hoodie,Apparel & Footwear,40.61,54.7,SUP-006,13.5,0.22
+SKU-00100,Deluxe Power Bank,Electronics & Accessories,16.92,31.2,SUP-007,4.4,0.22
+SKU-00101,Eco Electric Toothbrush,Health & Personal Care,57.63,110.44,SUP-006,2.8,0.22
+SKU-00102,Prime Charger,Electronics & Accessories,39.48,62.9,SUP-002,17.2,0.22
+SKU-00103,Prime Blender,Home & Kitchen,103.4,211.37,SUP-012,11.2,0.22
+SKU-00104,Ultra Backpack,Apparel & Footwear,38.77,78.92,SUP-001,5.2,0.22
+SKU-00105,Classic Vitamin Pack,Health & Personal Care,4.88,10.8,SUP-003,33.3,0.22
+SKU-00106,Ultra Blender,Home & Kitchen,18.91,40.51,SUP-003,6.1,0.22
+SKU-00107,Eco Air Fryer,Home & Kitchen,6.99,15.02,SUP-004,9.3,0.22
+SKU-00108,Prime Binder,Office & Stationery,12.6,21.56,SUP-002,11.5,0.22
+SKU-00109,Classic Binder,Office & Stationery,78.27,181.87,SUP-001,5.2,0.22
+SKU-00110,Prime Hoodie,Apparel & Footwear,35.65,71.8,SUP-009,13.8,0.22
+SKU-00111,Max Tent,Outdoor & Garden,10.71,19.93,SUP-012,5.6,0.22
+SKU-00112,Max Planter,Outdoor & Garden,8.07,17.06,SUP-002,6.2,0.22
+SKU-00113,Lite Running Shoe,Apparel & Footwear,20.69,36.6,SUP-004,30.8,0.22
+SKU-00114,Ultra Running Shoe,Apparel & Footwear,6.72,13.22,SUP-007,3.5,0.22
+SKU-00115,Eco Air Fryer,Home & Kitchen,10.98,24.79,SUP-012,1.0,0.22
+SKU-00116,Pro Earbuds,Electronics & Accessories,26.6,65.23,SUP-009,38.5,0.22
+SKU-00117,Ultra USB Hub,Electronics & Accessories,56.81,141.88,SUP-010,89.5,0.22
+SKU-00118,Max Monitor Stand,Office & Stationery,34.74,67.91,SUP-007,6.3,0.22
+SKU-00119,Lite Garden Hose,Outdoor & Garden,2.55,5.04,SUP-006,1.6,0.22
+SKU-00120,Flex Garden Hose,Outdoor & Garden,26.41,61.79,SUP-003,6.8,0.22
+SKU-00121,Deluxe Tent,Outdoor & Garden,21.43,36.62,SUP-011,7.0,0.22
+SKU-00122,Deluxe Massager,Health & Personal Care,29.15,69.63,SUP-010,7.6,0.22
+SKU-00123,Classic Charger,Electronics & Accessories,86.02,167.08,SUP-001,3.3,0.22
+SKU-00124,Deluxe Speaker,Electronics & Accessories,3.14,4.55,SUP-009,15.2,0.22
+SKU-00125,Pro Mug Set,Home & Kitchen,11.8,16.45,SUP-002,14.5,0.22
+SKU-00126,Compact Planter,Outdoor & Garden,34.19,81.87,SUP-009,2.4,0.22
+SKU-00127,Max Skincare Kit,Health & Personal Care,4.84,6.64,SUP-010,16.9,0.22
+SKU-00128,Max Patio Chair,Outdoor & Garden,75.82,126.22,SUP-002,57.2,0.22
+SKU-00129,Ultra Garden Hose,Outdoor & Garden,27.98,48.53,SUP-006,10.5,0.22
+SKU-00130,Compact Pen Pack,Office & Stationery,43.03,65.62,SUP-002,6.7,0.22
+SKU-00131,Max Earbuds,Electronics & Accessories,12.01,20.51,SUP-007,7.9,0.22
+SKU-00132,Classic Jacket,Apparel & Footwear,41.78,94.65,SUP-012,15.7,0.22
+SKU-00133,Flex Cap,Apparel & Footwear,52.54,69.3,SUP-001,1.9,0.22
+SKU-00134,Max Garden Hose,Outdoor & Garden,24.77,58.84,SUP-005,10.5,0.22
+SKU-00135,Pro Massager,Health & Personal Care,24.8,59.86,SUP-012,6.4,0.22
+SKU-00136,Max Cookware Set,Home & Kitchen,25.62,45.7,SUP-004,47.6,0.22
+SKU-00137,Prime Monitor Stand,Office & Stationery,9.23,13.84,SUP-002,7.7,0.22
+SKU-00138,Prime Cookware Set,Home & Kitchen,17.59,36.61,SUP-006,40.5,0.22
+SKU-00139,Eco Jacket,Apparel & Footwear,17.51,25.49,SUP-007,3.3,0.22
+SKU-00140,Max Jacket,Apparel & Footwear,28.36,50.32,SUP-008,15.3,0.22
+SKU-00141,Deluxe Whiteboard,Office & Stationery,49.39,125.74,SUP-004,12.0,0.22
+SKU-00142,Ultra Sprinkler,Outdoor & Garden,7.75,20.1,SUP-012,4.1,0.22
+SKU-00143,Deluxe Air Fryer,Home & Kitchen,17.95,41.35,SUP-007,10.6,0.22
+SKU-00144,Ultra USB Hub,Electronics & Accessories,76.2,129.86,SUP-004,26.9,0.22
+SKU-00145,Lite Sprinkler,Outdoor & Garden,10.29,22.58,SUP-012,6.7,0.22
+SKU-00146,Ultra Thermometer,Health & Personal Care,9.58,21.24,SUP-012,2.0,0.22
+SKU-00147,Max Power Bank,Electronics & Accessories,24.1,43.48,SUP-006,8.9,0.22
+SKU-00148,Flex Pen Pack,Office & Stationery,42.95,91.62,SUP-001,4.0,0.22
+SKU-00149,Flex Running Shoe,Apparel & Footwear,20.29,26.66,SUP-008,6.6,0.22
+SKU-00150,Pro Webcam,Electronics & Accessories,66.42,104.4,SUP-007,8.4,0.22

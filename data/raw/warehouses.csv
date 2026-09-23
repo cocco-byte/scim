@@ -1,0 +1,5 @@
+warehouse_id,location,region
+WH-EAST,"Newark, NJ",East
+WH-WEST,"Reno, NV",West
+WH-CENTRAL,"Dallas, TX",Central
+WH-SOUTH,"Atlanta, GA",South

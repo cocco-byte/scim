@@ -1,0 +1,13 @@
+supplier_id,supplier_name,country,base_lead_time_days,lead_time_std_days,reliability_score,ordering_cost_usd
+SUP-001,National Supply Co. 1,USA,7,1,0.958,107.1
+SUP-002,Global Supply Co. 2,Germany,40,8,0.806,76.47
+SUP-003,National Supply Co. 3,USA,7,2,0.93,43.7
+SUP-004,National Supply Co. 4,USA,4,1,0.943,92.41
+SUP-005,Global Supply Co. 5,Germany,24,6,0.82,65.75
+SUP-006,National Supply Co. 6,USA,5,1,0.893,89.02
+SUP-007,National Supply Co. 7,USA,5,2,0.954,142.41
+SUP-008,National Supply Co. 8,USA,3,2,0.932,68.07
+SUP-009,Global Supply Co. 9,China,22,4,0.786,47.0
+SUP-010,Global Supply Co. 10,Germany,44,6,0.751,73.77
+SUP-011,Global Supply Co. 11,Mexico,31,8,0.892,75.23
+SUP-012,National Supply Co. 12,USA,7,2,0.941,119.43
