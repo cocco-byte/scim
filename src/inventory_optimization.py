@@ -72,6 +72,22 @@ def compute_abc_classes(conn: sqlite3.Connection) -> pd.DataFrame:
     return df[["sku_id", "abc_class"]]
 
 
+def forecast_lead_time_demand(conn: sqlite3.Connection, positions: pd.DataFrame, lead_time: pd.Series) -> pd.Series:
+    """Mean forecast daily demand over each position's next `lead_time` days
+    (NaN where no forecast exists, e.g. when forecasting was skipped)."""
+    try:
+        fc = pd.read_sql("SELECT sku_id, warehouse_id, date, forecast_units FROM demand_forecast", conn)
+    except Exception:
+        return pd.Series(np.nan, index=positions.index)
+    fc = fc.sort_values(["sku_id", "warehouse_id", "date"])
+    fc["day"] = fc.groupby(["sku_id", "warehouse_id"]).cumcount() + 1
+    lt = positions[["sku_id", "warehouse_id"]].assign(lead_time=np.ceil(lead_time.values).clip(1))
+    m = fc.merge(lt, on=["sku_id", "warehouse_id"])
+    m = m[m["day"] <= m["lead_time"]]
+    mean_fc = m.groupby(["sku_id", "warehouse_id"])["forecast_units"].mean().rename("fc")
+    return positions[["sku_id", "warehouse_id"]].merge(mean_fc.reset_index(), how="left")["fc"].set_axis(positions.index)
+
+
 def build_alerts() -> pd.DataFrame:
     conn = sqlite3.connect(DB_PATH)
     try:
@@ -81,11 +97,15 @@ def build_alerts() -> pd.DataFrame:
         suppliers = pd.read_sql("SELECT * FROM raw_suppliers", conn)
         abc = compute_abc_classes(conn)
 
+        # Demand, not sales: on stocked-out days sales are capped by the empty
+        # shelf, so trailing sales would under-state demand for exactly the
+        # SKUs that need stock most.
+        inv["demand"] = inv["units_sold"] + inv["lost_sales_units"]
         cutoff = inv["date"].max() - pd.Timedelta(days=RECENT_WINDOW_DAYS)
         recent = inv[inv["date"] >= cutoff]
         demand_stats = recent.groupby(["sku_id", "warehouse_id"]).agg(
-            avg_daily_demand=("units_sold", "mean"),
-            demand_std=("units_sold", "std"),
+            hist_daily_demand=("demand", "mean"),
+            demand_std=("demand", "std"),
         ).reset_index()
         demand_stats["demand_std"] = demand_stats["demand_std"].fillna(0.0)
 
@@ -103,6 +123,12 @@ def build_alerts() -> pd.DataFrame:
         df["z_score"] = norm.ppf(df["service_level"])
 
         lead_time = df["base_lead_time_days"].astype(float)
+
+        # Expected demand over the coming lead time comes from the forecast
+        # (seasonality, holidays, trend), falling back to trailing demand.
+        df["avg_daily_demand"] = forecast_lead_time_demand(conn, df, lead_time)
+        df["demand_source"] = np.where(df["avg_daily_demand"].notna(), "forecast", "trailing_90d")
+        df["avg_daily_demand"] = df["avg_daily_demand"].fillna(df["hist_daily_demand"])
         df["safety_stock_units"] = np.round(calc_safety_stock(df["z_score"], df["demand_std"], lead_time), 1)
         df["reorder_point_units"] = np.round(
             calc_reorder_point(df["avg_daily_demand"], lead_time, df["safety_stock_units"]), 1
@@ -138,7 +164,7 @@ def build_alerts() -> pd.DataFrame:
             "sku_id", "warehouse_id", "product_name", "category", "abc_class",
             "on_hand_qty", "avg_daily_demand", "demand_std", "base_lead_time_days",
             "safety_stock_units", "reorder_point_units", "days_of_supply",
-            "eoq_units", "recommended_order_qty", "urgency", "generated_at",
+            "eoq_units", "recommended_order_qty", "urgency", "demand_source", "generated_at",
         ]
         result = df[out_cols].rename(columns={"base_lead_time_days": "lead_time_days"})
         result = result.sort_values(

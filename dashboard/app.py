@@ -38,17 +38,20 @@ def load_data():
     alerts = pd.read_sql("SELECT * FROM reorder_alerts", conn)
     suppliers = pd.read_sql("SELECT * FROM raw_suppliers", conn)
     metrics = pd.read_sql("SELECT * FROM forecast_backtest_metrics", conn)
+    summary = pd.read_sql("SELECT * FROM forecast_model_summary", conn)
+    importance = pd.read_sql("SELECT * FROM forecast_feature_importance", conn)
     conn.close()
     inv = inv.merge(products[["sku_id", "product_name", "category"]], on="sku_id", how="left")
-    return inv, products, shipments, forecast, alerts, suppliers, metrics
+    inv["demand"] = inv["units_sold"] + inv["lost_sales_units"]
+    return inv, products, shipments, forecast, alerts, suppliers, metrics, summary, importance
 
 
-inv, products, shipments, forecast, alerts, suppliers, metrics = load_data()
+inv, products, shipments, forecast, alerts, suppliers, metrics, summary, importance = load_data()
 
 st.title("Supply Chain & Inventory Optimization")
 st.caption(
     "Synthetic 3.7-year multi-warehouse dataset · SQL for extraction & KPIs · "
-    "Python (Prophet / Holt-Winters) for demand forecasting · safety-stock-driven reorder alerts"
+    "5-model rolling-origin forecast backtest (incl. global LightGBM) · forecast-driven reorder alerts"
 )
 
 # ---------------------------------------------------------------------
@@ -134,8 +137,10 @@ with tab_forecast:
         model_used = fut["model_used"].iloc[0] if len(fut) else "n/a"
 
         fig4 = go.Figure()
-        fig4.add_trace(go.Scatter(x=hist["date"], y=hist["units_sold"], name="Historical demand",
+        fig4.add_trace(go.Scatter(x=hist["date"], y=hist["demand"], name="Historical demand (sales + lost sales)",
                                    line=dict(color=CATEGORICAL[0], width=2)))
+        fig4.add_trace(go.Scatter(x=hist["date"], y=hist["units_sold"], name="Units sold",
+                                   line=dict(color=CATEGORICAL[0], width=1, dash="dot"), opacity=0.6))
         fig4.add_trace(go.Scatter(x=fut["date"], y=fut["forecast_upper"], line=dict(width=0), showlegend=False, hoverinfo="skip"))
         fig4.add_trace(go.Scatter(x=fut["date"], y=fut["forecast_lower"], line=dict(width=0), fill="tonexty",
                                    fillcolor="rgba(235,104,52,0.15)", name="90% interval", hoverinfo="skip"))
@@ -145,19 +150,35 @@ with tab_forecast:
                             yaxis_title="Units/day", legend=dict(orientation="h", yanchor="bottom", y=1.02))
         st.plotly_chart(fig4, use_container_width=True, theme=None)
 
-    st.subheader("Model bake-off: Prophet vs. Holt-Winters")
-    win_counts = metrics["winning_model"].value_counts().reset_index()
-    win_counts.columns = ["model", "wins"]
-    colA, colB = st.columns([1, 2])
-    fig5 = px.pie(win_counts, names="model", values="wins", color_discrete_sequence=CATEGORICAL, title="Winning model by SKU-warehouse pair")
-    colA.plotly_chart(fig5, use_container_width=True, theme=None)
-    colB.dataframe(
-        metrics[["sku_id", "warehouse_id", "mae_prophet", "mae_holtwinters", "winning_model"]]
-        .sort_values("mae_prophet")
-        .head(20),
-        use_container_width=True,
-        hide_index=True,
-    )
+    st.subheader("Model comparison: rolling-origin backtest (4 folds x 28 days, all series)")
+    st.caption("WAPE = total absolute error / total demand. MASE < 1 beats 'same day last week'. "
+               "Bias > 0 means over-forecasting. Coverage = share of actuals inside the 90% band.")
+    colA, colB = st.columns([3, 2])
+    show = summary.copy()
+    for c in ["wape", "bias", "coverage_90"]:
+        show[c] = (show[c] * 100).round(1)
+    show["median_mase"] = show["median_mase"].round(3)
+    colA.dataframe(show.rename(columns={"wape": "WAPE %", "median_mase": "Median MASE", "bias": "Bias %",
+                                        "coverage_90": "90% coverage %"}),
+                   use_container_width=True, hide_index=True)
+    win_counts = metrics["champion_model"].value_counts().reset_index()
+    win_counts.columns = ["model", "series"]
+    fig5 = px.bar(win_counts, x="series", y="model", orientation="h", color_discrete_sequence=[CATEGORICAL[0]],
+                  title="Champion model per SKU-warehouse (lowest backtest WAPE)")
+    fig5.update_layout(yaxis_title=None, xaxis_title="Series")
+    colB.plotly_chart(fig5, use_container_width=True, theme=None)
+
+    colC, colD = st.columns(2)
+    fig6 = px.bar(importance.head(10).iloc[::-1], x="importance_share", y="feature", orientation="h",
+                  title="LightGBM: what drives the forecast (share of gain)",
+                  color_discrete_sequence=[CATEGORICAL[1]])
+    fig6.update_layout(yaxis_title=None, xaxis_title="Share of total gain", xaxis_tickformat=".0%")
+    colC.plotly_chart(fig6, use_container_width=True, theme=None)
+    wape_cols = [c for c in metrics.columns if c.startswith("wape_")]
+    colD.markdown("**Per-series backtest WAPE by model**")
+    colD.dataframe(metrics[["sku_id", "warehouse_id", "champion_model", "champion_wape"] + wape_cols]
+                   .sort_values("champion_wape").round(3),
+                   use_container_width=True, hide_index=True, height=360)
 
 # ---------------------------------------------------------------------
 # Alerts tab

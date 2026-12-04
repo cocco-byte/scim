@@ -3,15 +3,15 @@
   1. generate synthetic raw data (skipped if data/raw already has files)
   2. load raw CSVs into the SQLite warehouse
   3. clean & curate (nulls, outliers, duplicates, mixed date formats)
-  4. forecast next-quarter demand (Prophet vs. Holt-Winters bake-off)
+  4. backtest 5 forecasting models (rolling origin) and forecast next-quarter demand
   5. compute safety stock / reorder points / EOQ and emit reorder alerts
 
 Usage:  python src/run_pipeline.py [--skip-generate] [--skip-forecast]
 
-Forecasting all 291 SKU x warehouse pairs takes ~3-4 minutes (each pair
-fits two models on a 60-day holdout, then refits the winner on full
-history). Use --skip-forecast to iterate on the rest of the pipeline
-without waiting on it.
+Forecasting is the slow step (~10 minutes with Prophet, ~5 without):
+5 models x 4 backtest folds x 291 series, then a 92-day forward forecast
+with each series champion. Use --no-prophet to drop the slowest model,
+or --skip-forecast to iterate on the rest of the pipeline.
 """
 import argparse
 import sys
@@ -25,7 +25,8 @@ sys.path.insert(0, str(ROOT))
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--skip-generate", action="store_true", help="reuse existing data/raw/*.csv")
-    parser.add_argument("--skip-forecast", action="store_true", help="skip the Prophet/Holt-Winters bake-off (slowest step)")
+    parser.add_argument("--skip-forecast", action="store_true", help="skip forecasting (slowest step)")
+    parser.add_argument("--no-prophet", action="store_true", help="backtest without Prophet (the slowest model)")
     args = parser.parse_args()
 
     t0 = time.time()
@@ -45,9 +46,9 @@ def main():
     run_cleaning()
 
     if not args.skip_forecast:
-        print("\n=== [4/5] Forecasting demand (Prophet vs. Holt-Winters) ===")
+        print("\n=== [4/5] Backtesting 5 models & forecasting demand ===")
         from src.forecasting import forecast_all
-        forecast_all()
+        forecast_all(run_prophet=not args.no_prophet)
     else:
         print("\n=== [4/5] Skipped forecasting ===")
 
